@@ -1,0 +1,6 @@
+@TicketFlow.Api_HostAddress = http://localhost:5200
+
+GET {{TicketFlow.Api_HostAddress}}/
+Accept: application/json
+
+###
