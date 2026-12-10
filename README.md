@@ -8,6 +8,8 @@ Business rules stay in the domain. Each change enters through a command, and per
 
 - .NET 10
 - ASP.NET Core
+- Entity Framework Core
+- SQLite
 - MediatR
 - FluentValidation
 - xUnit
@@ -38,9 +40,24 @@ Dependencies point inward. The domain project references nothing. The applicatio
 
 1. `CreateTicketCommandValidator` checks the request shape.
 2. `Ticket.Create` applies the domain rules.
-3. `ITicketRepository` stores the ticket.
+3. `TicketRepository` stores the ticket in SQLite through `ITicketRepository`.
 
-The handler depends on `ITicketRepository`, not on a concrete database class.
+The handler depends on `ITicketRepository`. `TicketFlow.Infrastructure` supplies the SQLite implementation. Starting the API applies the database migration and creates `ticketflow.db` beside the running host.
+
+## Read tickets
+
+Reads do not change a ticket. MediatR sends each query to its handler, and the handler calls `ITicketQueries`.
+
+- `GetTicketByIdQuery` returns the full ticket, or no result when the id is unknown.
+- `GetOpenTicketsQuery` returns open tickets, newest first. Closed tickets are left out.
+
+`TicketQueries` reads SQLite without tracking, so a query cannot accidentally save a change.
+
+## Assign and close
+
+`AssignTicketCommand` loads the ticket, calls `Ticket.Assign`, and saves. `CloseTicketCommand` loads the ticket, calls `Ticket.Close`, and saves. The close time comes from the clock, and the resolution is required and limited to 2,000 characters.
+
+A missing ticket raises `TicketNotFoundException` and nothing is saved. A closed ticket rejects another assignment or a second close through the domain rule.
 
 ## Run
 

@@ -15,6 +15,12 @@ internal sealed class FakeTicketRepository : ITicketRepository
         return Task.CompletedTask;
     }
 
+    public Task<Ticket?> GetByIdAsync(Guid id, CancellationToken cancellationToken)
+    {
+        var ticket = Added.FirstOrDefault(candidate => candidate.Id == id);
+        return Task.FromResult(ticket);
+    }
+
     public Task SaveChangesAsync(CancellationToken cancellationToken)
     {
         SaveCount++;

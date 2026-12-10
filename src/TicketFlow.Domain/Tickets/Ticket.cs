@@ -2,6 +2,12 @@ namespace TicketFlow.Domain.Tickets;
 
 public sealed class Ticket
 {
+    private Ticket()
+    {
+        Title = null!;
+        Description = null!;
+    }
+
     private Ticket(
         Guid id,
         string title,
