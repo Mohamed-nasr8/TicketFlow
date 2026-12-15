@@ -59,6 +59,40 @@ Reads do not change a ticket. MediatR sends each query to its handler, and the h
 
 A missing ticket raises `TicketNotFoundException` and nothing is saved. A closed ticket rejects another assignment or a second close through the domain rule.
 
+## HTTP API
+
+The support desk is served at `/`.
+
+| Method | Path | Result |
+|---|---|---|
+| `GET` | `/` | Support desk |
+| `GET` | `/health` | Service status |
+| `POST` | `/tickets` | `201` with the new ticket id |
+| `GET` | `/tickets/{id}` | `200` ticket, or `404` |
+| `GET` | `/tickets/open` | `200` open tickets, newest first |
+| `POST` | `/tickets/{id}/assign` | `204` |
+| `POST` | `/tickets/{id}/close` | `204` |
+
+An invalid request returns `400`. Assigning or closing a ticket that is already closed returns `409`.
+
+Create request:
+
+```json
+{ "title": "Printer is down", "description": "The office printer does not respond." }
+```
+
+Assign request:
+
+```json
+{ "assigneeId": "5f1b6c2e-7a2d-4e5b-9c1a-2b3d4e5f6071" }
+```
+
+Close request:
+
+```json
+{ "resolution": "Replaced the toner." }
+```
+
 ## Run
 
 Requires the .NET 10 SDK.
@@ -68,4 +102,4 @@ dotnet test
 dotnet run --project src/TicketFlow.Api --launch-profile http
 ```
 
-The host listens on `http://localhost:5200/`.
+Open `http://localhost:5200/` for the support desk.

@@ -1,6 +1,21 @@
 @TicketFlow.Api_HostAddress = http://localhost:5200
 
-GET {{TicketFlow.Api_HostAddress}}/
+GET {{TicketFlow.Api_HostAddress}}/health
+Accept: application/json
+
+###
+
+POST {{TicketFlow.Api_HostAddress}}/tickets
+Content-Type: application/json
+
+{
+  "title": "Printer is down",
+  "description": "The office printer does not respond."
+}
+
+###
+
+GET {{TicketFlow.Api_HostAddress}}/tickets/open
 Accept: application/json
 
 ###

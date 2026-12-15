@@ -6,6 +6,7 @@
     <Project Path="src/TicketFlow.Infrastructure/TicketFlow.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/TicketFlow.Api.Tests/TicketFlow.Api.Tests.csproj" />
     <Project Path="tests/TicketFlow.Application.Tests/TicketFlow.Application.Tests.csproj" />
     <Project Path="tests/TicketFlow.Domain.Tests/TicketFlow.Domain.Tests.csproj" />
     <Project Path="tests/TicketFlow.Infrastructure.Tests/TicketFlow.Infrastructure.Tests.csproj" />
